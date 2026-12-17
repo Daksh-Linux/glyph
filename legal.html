@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<!-- keep Chrome's auto-translate off, same as the app itself -->
+<meta name="google" content="notranslate" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16161d">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/192.png">
+<title>glyph — privacy &amp; terms</title>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("glyph:theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root{
+    --ink:#16161d; --surface:#1f1f28; --panel:#22222c; --border:#363646;
+    --text:#dcd7ba; --muted:#727169;
+    --blue:#7e9cd8; --green:#98bb6c; --yellow:#e6c384; --red:#e46876; --mauve:#957fb8;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --ink:#f3f0f9; --surface:#ffffff; --panel:#f5f1fa; --border:#e1d9f0;
+    --text:#1a1625; --muted:#756f85;
+    --blue:#3457d5; --green:#3f9e5c; --yellow:#b8860a; --red:#d1425d; --mauve:#7c3aed;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--ink); color:var(--text);}
+  body{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    line-height:1.65; padding:56px 20px 80px;
+  }
+  .wrap{max-width:620px; margin:0 auto;}
+  .top{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;}
+  .prompt{color:var(--green); font-size:13px;}
+  .prompt .path{color:var(--blue);}
+  .prompt .dollar{color:var(--muted);}
+  .themebtn{
+    width:30px; height:30px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+    color:var(--muted); background:var(--surface); border:1px solid var(--border); cursor:pointer;
+  }
+  .themebtn:hover{color:var(--text);}
+  h1{font-size:22px; font-weight:600; margin:18px 0 4px;}
+  .sub{color:var(--muted); font-size:13px; margin-bottom:36px;}
+  section{margin-bottom:36px;}
+  h2{font-size:15px; font-weight:600; color:var(--mauve); margin-bottom:10px;}
+  h2::before{content:"# ";color:var(--border);}
+  p{font-size:13.5px; color:var(--text); margin-bottom:10px;}
+  p.dim, li.dim{color:var(--muted);}
+  ul{margin:0 0 10px 0; padding-left:20px;}
+  li{font-size:13.5px; margin-bottom:6px;}
+  a{color:var(--blue);}
+  code{background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:12.5px;}
+  .note{
+    border:1px solid var(--border); background:var(--surface); border-radius:8px;
+    padding:14px 16px; font-size:12.5px; color:var(--muted); margin-top:44px;
+  }
+  footer{margin-top:40px; padding-top:20px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);}
+  footer a{color:var(--blue); text-decoration:none;}
+</style>
+<link rel="stylesheet" href="/cookies.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="prompt"><span class="path">operator@glyph</span><span class="dollar">:~$</span> cat legal.md</div>
+      <button class="themebtn" id="themeBtn" aria-label="Toggle theme"></button>
+    </div>
+    <h1>privacy &amp; terms</h1>
+    <p class="sub">glyph is a one-person, self-hosted project. this page says plainly what happens to your data — no legal team, just the truth.</p>
+
+    <p>This edition runs on your own server. Contact its operator about data storage, retention and access.</p>
+    <section id="privacy">
+      <h2>privacy</h2>
+      <p><strong>what's collected:</strong> your username, a salted password hash (never the password itself), and whatever notes or sketches you write in your own account. Optional connections also record the client name, permissions, and hashed Glyph access credentials.</p>
+      <p><strong>where it lives:</strong> on a single server the operator manages (a Hetzner VPS). Your browser also keeps local note copies, pending edits, and settings for offline use. Glyph does not use analytics, trackers, or ad networks.</p>
+      <p><strong>optional Codex connections:</strong> if you connect a client, read permission lets it list, search, and read your notes; write permission lets it create and update them. Note data returned to that client can be processed by its AI provider under that provider's terms. Connect only clients you trust, and revoke their access from Glyph's Codex panel whenever you want.</p>
+      <p><strong>chat inside Glyph:</strong> this feature is currently awaiting OpenAI hosted-access approval and provider setup. It cannot send messages yet. When enabled, your messages, note-tool results, and any current note you choose to include will be sent to OpenAI. Existing drafts and notes are not automatically attached merely by opening the panel.</p>
+      <p><strong>who can see it:</strong> the person operating this server, people you explicitly share notes with, and clients you connect with the relevant permissions. Notes are stored per-account in separate folders.</p>
+      <p id="cookies"><strong>cookies and your choice:</strong> essential login cookies keep you signed in. Those cookies are not used for tracking or advertising. The cookie popup lets you accept or reject optional cookies; Glyph currently sets no optional tracking cookies. Essential sign-in storage and offline notebook caching remain enabled with either choice. Your choice is remembered in your browser's local storage, and you can change it through Cookie preferences. Cookie choices do not authorize Codex or another client to access your notes.</p>
+      <p><strong>how long it's kept:</strong> notes remain until you delete them. Connection records remain until you delete your Glyph data; revoking a connection disables its credentials immediately. Deleting your Glyph data also removes its connection records. Copies already sent to a connected client or AI provider are governed by that service's retention settings.</p>
+      <p><strong>who this isn't for:</strong> glyph isn't intended for children under 13.</p>
+    </section>
+
+    <section id="terms">
+      <h2>terms &amp; conditions</h2>
+      <p>glyph is provided as-is, run by one person as a personal project, with no uptime guarantee and no warranty. Please don't use it for anything you can't afford to lose, and keep your own backup of anything critical — notes are plain markdown files, so exporting them is straightforward if you ever need to.</p>
+      <ul>
+        <li>Don't use glyph to store or share illegal content.</li>
+        <li>Don't attempt to access another account or disrupt the service.</li>
+        <li>Accounts that do either may be suspended or removed.</li>
+      </ul>
+      <p><strong>connected clients:</strong> connecting Codex or another client is optional. Your permission allows that client to read or write the Glyph notes covered by the access you approve. Keep personal access tokens private; someone with a token can use its permissions until it expires or you revoke it. You remain responsible for the clients you choose and the content you ask them to process.</p>
+      <p><strong>AI assistance:</strong> AI-generated drafts and edits can contain mistakes. Review the result before relying on it or sharing it. Connecting a client does not change ownership of your notes or guarantee the accuracy of its output.</p>
+      <p><strong>subscriptions and availability:</strong> Glyph is an independent app and does not sell or guarantee a Codex or ChatGPT subscription. Connected clients and AI services have their own terms, usage limits, availability, and retention settings. ChatGPT-plan chat inside Glyph remains unavailable until OpenAI approves hosted access and the required provider setup is complete.</p>
+      <p><strong>who owns what:</strong> your notes, sketches and files remain yours. Glyph's software is copyright Daksh and distributed under the MIT License. The software licence permits reuse, modification and redistribution; it grants no access or rights to anyone's private notes, accounts, conversations or credentials. Download the software source from <a href="/glyph-source.zip">Glyph source</a>.</p>
+      <p><strong>permission to provide the service:</strong> you permit Glyph to store, display, and process your content for the features you choose, including sending relevant note data to clients or AI providers you authorize. Upload and share only content you have permission to use.</p>
+      <p class="dim">This service may change or shut down at any time — it's a hobby project, not a company.</p>
+    </section>
+
+    <div class="note">
+      This page was written in plain language by the person who runs glyph, not by a lawyer, because a small self-hosted project doesn't have one. If you have questions or want your data handled differently, just <a href="/contact">reach out</a>.
+    </div>
+
+    <footer>
+      <a href="/login">&larr; back to glyph</a> ·
+      <a href="/contact">contact</a> ·
+      <button type="button" class="glyph-cookie-preference-link" onclick="window.openGlyphCookiePreferences()">Cookie preferences</button> ·
+      <a href="https://github.com/Daksh-Linux" target="_blank" rel="noopener">github.com/Daksh-Linux</a>
+    </footer>
+  </div>
+
+<script>
+  var SUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
+  var MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  var themeBtn = document.getElementById("themeBtn");
+  function paint() {
+    var t = document.documentElement.getAttribute("data-theme") || "dark";
+    themeBtn.innerHTML = t === "dark" ? SUN : MOON;
+  }
+  themeBtn.onclick = function () {
+    var next = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("glyph:theme", next); } catch (e) {}
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "light" ? "#f3f0f9" : "#16161d");
+    document.querySelector('meta[name="color-scheme"]').setAttribute("content", next);
+    paint();
+  };
+  paint();
+</script>
+<script src="/cookies.js"></script>
+</body>
+</html>

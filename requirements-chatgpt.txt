@@ -1,0 +1,3 @@
+# Optional ChatGPT subscription authentication.
+PyJWT[crypto]>=2.10.1,<3
+cryptography>=44
